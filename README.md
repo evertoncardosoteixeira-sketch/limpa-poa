@@ -5,7 +5,7 @@ cada resíduo em Porto Alegre de três jeitos:
 
 | Jeito | Como funciona | Custo |
 |---|---|---|
-| **Digitar** | Busca por nome, com sinônimos e sem acento, na base de 50 resíduos (`public/data/residuos.json`) | grátis |
+| **Digitar** | Busca na base de 50 resíduos (`public/data/residuos.json`): palavra por palavra, com sinônimos, sem acento, plural ("papéis"), diminutivo, erro de digitação ("pilia" → Pilhas) e frases ("onde descartar pilha"). Se o termo serve para mais de um item ("lata", "caixa de pizza"), mostra **"É algum destes?"** em vez de chutar | grátis |
 | **Código de barras** (ideia do Desrotulando) | Câmera ao vivo lê o código → consulta o [Open Food Facts](https://world.openfoodfacts.org) → mostra **cada parte da embalagem** (garrafa, tampa, rótulo) e o destino de cada uma pela base LIMPA! | grátis, sem chave |
 | **Foto** | 1) Procura código de barras ou QR Code na foto. 2) Se houver chave do Claude na Vercel, usa o Claude. 3) Senão, o **Limpinho reconhece no próprio celular** (modelo MobileCLIP, ~22 MB baixados uma vez; a foto não sai do aparelho) | grátis (Claude opcional) |
 
@@ -87,8 +87,14 @@ rode `.\sync-data.ps1` e publique de novo.
 ## Reconhecimento no aparelho: números do teste (PC, Chrome)
 Lata Heineken → Lata de alumínio · Biscoito maisena → Embalagem de biscoito · Milho Knorr → Lata de conserva ·
 Leite UHT → Longa vida · Leite em pó → Lata de aço · Mascote (não é resíduo) → "É algum destes?" (sem chutar).
-Cerca de 1 s por foto depois de carregado. Confiança no aparelho nunca é "alta": acima de 60% mostra o card com
-"Confira se é isso"; abaixo disso mostra até 3 opções.
+Cerca de 1 s por foto depois de carregado. O reconhecimento no aparelho **sempre pede confirmação**: mostra o item
+mais provável em destaque e até 3 opções, porque o modelo pequeno confunde itens parecidos (feedback dos testes do grupo).
+Com a chave do Claude ligada na Vercel, fotos claras abrem o card direto.
+
+## Pesquisa de satisfação
+O app convida para a pesquisa anônima do Google Forms (constante `FORM_URL` no `index.html`) no cartão
+"Me ajuda a ficar mais esperto?" da tela inicial, depois de "Descartei certo", no fim do quiz, quando a busca não acha
+nada e no rodapé. Depois que a pessoa abre a pesquisa, o cartão vira um agradecimento (guardado só no aparelho).
 
 ## Diferenças em relação ao PROMPT.md (e por quê)
 - **Vercel Functions no lugar de Express:** dá um link https público grátis (a câmera exige https) e não precisa de instalação local, porque esta máquina não tem Node.

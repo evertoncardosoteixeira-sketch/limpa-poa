@@ -230,7 +230,25 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 .cat span{font-size:.8rem;color:var(--muted)}
 .cat[aria-pressed="true"]{border-color:var(--cc);box-shadow:0 0 0 2px var(--cc) inset}
 .items{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.items button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 11px;cursor:pointer;font-size:.9rem;display:flex;gap:6px;align-items:center;min-height:42px}
+.items button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:8px 11px;cursor:pointer;font-size:.9rem;display:flex;gap:6px;align-items:center;min-height:42px}
+.items button.top{border:2px solid var(--green);background:var(--mint);font-weight:700}
+.items button small{font-size:.7rem;font-weight:700;color:var(--green);background:var(--surface);border-radius:999px;padding:1px 7px;margin-left:2px}
+details.nada{background:var(--chip);border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+details.nada summary{cursor:pointer;font-weight:700;min-height:28px}
+details.nada p{margin:.4rem 0}
+.convite-txt{margin:0;font-size:.88rem;color:var(--muted)}
+.convite-txt a,.convite a:not(.btn),.avalie p a{font-weight:700;color:var(--green)}
+.convite{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;background:var(--mint);border-radius:16px;padding:10px 12px;font-size:.93rem}
+.convite .btn{margin-top:8px}
+.avalie{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;background:linear-gradient(135deg,var(--mint),var(--surface));border:1px solid color-mix(in srgb,var(--green) 30%,var(--line));border-radius:22px;padding:16px}
+.avalie h2{font-size:1.15rem}
+.avalie p{margin:.3rem 0 .7rem;font-size:.93rem}
+.avalie small{display:block;margin-top:6px;font-size:.78rem;color:var(--muted)}
+.jeitos{display:grid;gap:8px}
+.jeitos button{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px;align-items:center;text-align:left;background:var(--chip);color:var(--fg);border:0;border-radius:14px;padding:10px 12px;cursor:pointer;min-height:58px;font:inherit}
+.jeitos span{grid-row:span 2;font-size:1.5rem;text-align:center}
+.jeitos small{color:var(--muted);font-size:.82rem}
+.sg-h{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:6px 10px 2px}
 
 /* Como funciona */
 .how{background:#102A43;color:#EAF2F8;border-radius:22px;padding:18px}
@@ -337,7 +355,7 @@ footer b{color:var(--fg)}
     <div class="photo" id="photoBox">
       <label class="cam" for="cam">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>
-        <span><b>Tirar ou enviar foto do resíduo</b><small id="camSub">O Limpinho reconhece e indica o descarte</small></span>
+        <span><b>Tirar ou enviar foto do resíduo</b><small id="camSub">Um objeto por vez, de perto e com boa luz</small></span>
       </label>
       <button class="cam alt" type="button" id="scanBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>
@@ -366,6 +384,8 @@ footer b{color:var(--fg)}
         <button type="button" data-acao="quiz"><span class="lp" data-limpinho="conquistar" aria-hidden="true"></span><b>Conquistar</b><span>Ganhe pontos e suba de nível na trilha</span></button>
       </div>
     </div>
+
+    <section class="avalie" id="avalie" aria-labelledby="avT"></section>
 
     <div>
       <div class="sec-h"><h2>Mensagens da LIMPA!</h2></div>
@@ -459,6 +479,7 @@ footer b{color:var(--fg)}
     <div><b>LIMPA! Sua IA para educação ambiental</b> · protótipo educativo do Projeto Limpa POA (Grupo 5, MBA UniSenac RS). Orienta o uso dos serviços que a cidade já oferece. Não fiscaliza, não multa e não recebe denúncias.</div>
     <div>Informações reunidas de páginas oficiais da Prefeitura de Porto Alegre e do DMLU, consultadas em <span class="dataRes"></span>. Dados de embalagem por código de barras: Open Food Facts (base colaborativa). Em caso de dúvida, vale o que diz a Central 156.</div>
     <div>Privacidade: a foto é analisada no próprio aparelho e não é salva; a pontuação fica só neste aparelho.</div>
+    <div>Gostou ou achou um erro? <a href="https://docs.google.com/forms/d/e/1FAIpQLScwWIxGJu6uInu8OM1FDYV7lKXrhuWka_4mY2fTXGCddCx3lg/viewform" target="_blank" rel="noopener" data-avaliar>Avalie o LIMPA!</a> Pesquisa anônima no Google Forms, menos de 1 minuto.</div>
   </footer>
 </main>
 
@@ -679,7 +700,7 @@ const icoPin=mapIco;
 const icoCheck=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`;
 const icoMsg=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>`;
 const icoBox=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>`;
-const doneIds=new Set();
+const doneIds=new Set(); let convidou=false;
 
 function destinoCurto(it){
   if(it.bin) return `${BINS[it.bin].n} · ${FLOW[it.t].pill}`;
@@ -726,7 +747,10 @@ Melhor horário para contato: </textarea>
        <button class="btn ghost" type="button" id="newBtn">Buscar outro</button></div>
      <div class="src">Fonte: ${srcHtml}. Padrão de cores: Resolução CONAMA 275/2001. Consultado em ${DATA_RES}.</div>
    </div>`;
-  $("#doneBtn").addEventListener("click",e=>{doneIds.add(it.id);e.currentTarget.disabled=true;e.currentTarget.innerHTML=icoCheck+"Descarte registrado";addPoint("descarte certo")});
+  $("#doneBtn").addEventListener("click",e=>{const b=e.currentTarget;doneIds.add(it.id);b.disabled=true;b.innerHTML=icoCheck+"Descarte registrado";addPoint("descarte certo");
+    if(!convidou&&!store.get("limpa_avaliou",false)){convidou=true;
+      b.closest(".r-actions").insertAdjacentHTML("afterend",`<div class="convite">${lp("ola")}<div style="min-width:0"><b>Mandou bem! 🌱</b> Você me ajuda com 1 minutinho? Conte como está sendo usar o LIMPA!. ${linkForm("Avaliar agora")}</div></div>`);}
+  });
   $("#newBtn").addEventListener("click",()=>{$("#q").value="";window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("#q").focus(),300)});
   if(it.d156){
     const ta=$("#draft156"),wa=$("#wa156");
@@ -744,39 +768,125 @@ function fallbackHtml(){
     <div>Portal: <a href="https://156web.procempa.com.br" target="_blank" rel="noopener">156web.procempa.com.br</a></div></div>
     <div class="know"><b>Regra de bolso</b>Seco e limpo costuma ir na seletiva. Sujo de comida vai no orgânico. Pilha, lâmpada, remédio, óleo e eletrônico precisam de ponto de entrega.</div>`;
 }
+function conviteBusca(){
+  return `<p class="convite-txt">Não achou o que procurava? ${linkForm("Conte na avaliação")} o que você buscou. Assim o Limpinho aprende novos resíduos.</p>`;
+}
 function showFallback(q){
   $("#result").innerHTML=`<div class="r-head"><div class="r-emoji" aria-hidden="true">${lp("pensando")}</div>
    <div style="min-width:0"><h2>Não encontrei "${esc(q)}" com segurança</h2><span class="pill eco">Fallback · Central 156</span></div></div>
    <div class="r-body">
     <p style="margin:0">Prefiro não chutar uma regra sem fonte oficial. Tente outra palavra (por exemplo, o material: plástico, vidro, metal) ou consulte a Prefeitura:</p>
     ${fallbackHtml()}
+    ${conviteBusca()}
     <div class="src">Fonte: <a href="${SRC.s156[1]}" target="_blank" rel="noopener">${SRC.s156[0]}</a>. Consultado em ${DATA_RES}.</div>
    </div>`;
   goConsultar(); scrollToResult();
 }
 
-/* ---------- Busca ---------- */
-const STOP=new Set(["de","da","do","das","dos","e","com","sem","para","pra","na","no","nas","nos","em","um","uma","o","a","os","as","meu","minha"]);
-function search(q){
-  const nq=norm(q); if(!nq) return [];
-  const toks=nq.split(" ").filter(t=>(t.length>1||nq.length===1)&&!STOP.has(t));
+/* ---------- Busca ----------
+   Compara palavra por palavra (não pedaços de palavra), entende plural e diminutivo,
+   tolera erro de digitação e pesa palavras raras mais que as comuns.
+   Na dúvida não chuta: mostra opções ("É algum destes?") ou o Fallback 156. */
+const STOP=new Set(["de","da","do","das","dos","e","com","sem","para","pra","na","no","nas","nos","em","um","uma","o","a","os","as","meu","minha",
+  "lixo","onde","como","que","qual","vai","jogo","jogar","joga","descartar","descarto","descarte","coloco","colocar","boto","botar","isso","esse","essa","velho","velha"]);
+function stem(w){
+  if(w.length<4||/^\d+$/.test(w)) return w;
+  w=w.replace(/[oa]es$/,"ao").replace(/([aeou])is$/,"$1l").replace(/ns$/,"m").replace(/([rz])es$/,"$1").replace(/s$/,"");
+  if(w.length>=4) w=w.replace(/[ao]$/,"");
+  return w;
+}
+// diminutivo: "pilhinha" → "pilh" (só usado se a palavra exata não existir; "latinha" continua sendo lata de alumínio)
+const dedim=t=>t.length>=6&&/inh$/.test(t)?t.slice(0,-3):null;
+const toksOf=s=>norm(s).split(" ").filter(t=>t.length>1&&!STOP.has(t)).map(stem);
+function lev(a,b,max){
+  if(Math.abs(a.length-b.length)>max) return max+1;
+  let pp=null,p=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    const c=[i]; let mn=i;
+    for(let j=1;j<=b.length;j++){
+      let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) v=Math.min(v,pp[j-2]+1);
+      c.push(v); if(v<mn) mn=v;
+    }
+    if(mn>max) return max+1; pp=p; p=c;
+  }
+  return p[b.length];
+}
+let DF={};
+function indexar(){
+  DF={};
+  for(const it of ITEMS){
+    const ks=toksOf(it.n+" "+(it.s||""));
+    it._ks=" "+ks.join(" ")+" "; it._W=new Set(ks); it._N=new Set(toksOf(it.n));
+    it._H=it.n.split(/,|\(|\)| ou /).map(x=>toksOf(x).join(" ")).filter(Boolean).concat(toksOf(it.n).join(" "));
+    for(const w of it._W) DF[w]=(DF[w]||0)+1;
+  }
+}
+const idf=w=>Math.log(1+ITEMS.length/(DF[w]||1));
+const QUAL=new Set(["quebrado","sujo","suja","engordurada","limpa","limpo","usado","usada","vencido","temperado"].map(stem));
+function casar(t,it,fuzzy){
+  if(it._W.has(t)) return [1,t];
+  const dd=dedim(t); if(dd&&it._W.has(dd)) return [0.9,dd];
+  if(t.length>=3) for(const w of it._W) if(w.startsWith(t)) return [0.8,w];
+  if(fuzzy&&t.length>=4){
+    const mx=t.length>=7?2:1; let best=null;
+    for(const w of it._W){const d=lev(t,w,mx); if(d<=mx&&(!best||d<best[0])) best=[d,w];}
+    if(best) return [best[0]===1?0.7:0.6,best[1]];
+  }
+  return null;
+}
+function ranquear(q){
+  if(!ITEMS.length) return [];
+  const toks=toksOf(q); if(!toks.length) return [];
+  // só tenta corrigir digitação quando a palavra não existe em nenhum item
+  const fz=toks.map(t=>!ITEMS.some(it=>it._W.has(t)||it._W.has(dedim(t))||(t.length>=3&&[...it._W].some(w=>w.startsWith(t)))));
+  const qp=toks.join(" "), temQual=toks.some(t=>QUAL.has(t));
   const res=[];
   for(const it of ITEMS){
-    let sc=0; const nn=norm(it.n);
-    if(nn===nq) sc+=100; if(nn.startsWith(nq)) sc+=40; if(it._k.includes(nq)) sc+=30;
-    for(const t of toks){ const st=t.length>4?t.replace(/s$/,""):t; if(it._k.includes(st)) sc+=8; if(nn.includes(st)) sc+=6; }
-    if(sc>0) res.push([sc,it]);
+    let sc=0,cov=0,fuz=false,nm=0; const ws=[];
+    toks.forEach((t,i)=>{const m=casar(t,it,fz[i]); if(!m) return; sc+=m[0]*idf(m[1]); cov++; ws.push(m[1]); if(m[0]<0.75) fuz=true; if(it._N.has(m[1])) nm++;});
+    if(!cov) continue;
+    const head=it._H.includes(qp);
+    if(head) sc+=3; else if(toks.length>1&&it._ks.includes(" "+qp+" ")) sc+=1.5;
+    sc+=0.5*nm/Math.max(1,it._N.size);
+    const qualFalta=!temQual&&[...it._N].some(w=>QUAL.has(w)&&!ws.includes(w));
+    res.push({it,sc,cov:cov/toks.length,fuz,qualFalta});
   }
-  return res.sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  return res.filter(r=>r.cov>=0.5).sort((a,b)=>b.sc-a.sc||a.it.n.length-b.it.n.length);
+}
+function search(q){ return ranquear(q).map(r=>r.it); }
+// item = resposta certa; corrigido = erro de digitação com um só candidato; opcoes = "É algum destes?"; nada = Fallback 156
+function decidir(q){
+  const r=ranquear(q);
+  if(!r.length) return {tipo:"nada"};
+  const t=r[0], s=r[1];
+  if(t.cov===1&&!t.fuz&&(!s||s.sc<t.sc*0.7)&&!(t.qualFalta&&s&&s.sc>=t.sc*0.4)) return {tipo:"item",it:t.it};
+  if(t.cov===1&&t.fuz&&(!s||s.sc<t.sc*0.5)) return {tipo:"corrigido",it:t.it};
+  return {tipo:"opcoes",lista:r.slice(0,4).map(x=>x.it),fuz:t.fuz,parcial:t.cov<1};
+}
+function showOpcoes(q,d){
+  const titulo=d.fuz?"Você quis dizer…?":d.parcial?`Não achei "${q}" exatamente`:"É algum destes?";
+  const sub=d.fuz?`Não encontrei "${q}", mas achei estes parecidos. Toque no certo:`:d.parcial?"Achei itens parecidos. Toque no certo:":`"${q}" pode ser mais de uma coisa, e cada uma tem um descarte diferente. Toque no certo:`;
+  $("#result").innerHTML=`<div class="r-head"><div class="r-emoji" aria-hidden="true">${lp("pensando")}</div><div style="min-width:0"><h2>${esc(titulo)}</h2><span class="pill eco">O Limpinho não chuta</span></div></div>
+   <div class="r-body"><p style="margin:0">${esc(sub)}</p>${chipsHtml(d.lista,"",true)}
+   <details class="nada"><summary>Não é nenhum destes?</summary><p>Tente outra palavra ou o material (plástico, vidro, metal). Ou consulte a Prefeitura:</p>${fallbackHtml()}${conviteBusca()}</details>
+   <div class="src">Fonte: <a href="${SRC.s156[1]}" target="_blank" rel="noopener">${SRC.s156[0]}</a>. Consultado em ${DATA_RES}.</div></div>`;
+  goConsultar(); scrollToResult();
 }
 const sugs=$("#sugs"),qi=$("#q"); let sel=-1,cur=[];
+const recentes=()=>store.get("limpa_recentes",[]).map(id=>byId[id]).filter(Boolean);
+function lembrar(it){ if(!it) return; store.set("limpa_recentes",[it.id,...store.get("limpa_recentes",[]).filter(x=>x!==it.id)].slice(0,5)); }
 function renderSugs(){
-  cur=search(qi.value).slice(0,6); sel=-1;
-  if(!cur.length||!qi.value.trim()){sugs.hidden=true;qi.setAttribute("aria-expanded","false");return}
-  sugs.innerHTML=cur.map((it,i)=>`<li role="presentation"><button type="button" role="option" id="sg${i}" data-id="${esc(it.id)}" aria-selected="false"><span class="em" aria-hidden="true">${esc(it.e)}</span><span>${esc(it.n)}</span><span class="tag">${TYPE_LBL[it.t]||""}</span></button></li>`).join("");
+  const v=qi.value.trim(); sel=-1;
+  const vazio=!v; cur=vazio?(document.activeElement===qi?recentes():[]):search(v).slice(0,6);
+  if(!cur.length){sugs.hidden=true;qi.setAttribute("aria-expanded","false");return}
+  sugs.innerHTML=(vazio?`<li class="sg-h" role="presentation">Suas buscas recentes</li>`:"")+cur.map((it,i)=>`<li role="presentation"><button type="button" role="option" id="sg${i}" data-id="${esc(it.id)}" aria-selected="false"><span class="em" aria-hidden="true">${esc(it.e)}</span><span>${esc(it.n)}</span><span class="tag">${TYPE_LBL[it.t]||""}</span></button></li>`).join("");
   sugs.hidden=false; qi.setAttribute("aria-expanded","true");
 }
 qi.addEventListener("input",renderSugs);
+qi.addEventListener("focus",renderSugs);
+const EXEMPLOS=["garrafa PET","pilha","caixa de pizza","óleo de cozinha","sofá","remédio vencido","isopor","lâmpada","erva-mate","celular velho"];
+let exI=0; setInterval(()=>{ if(document.activeElement!==qi&&!qi.value){ exI=(exI+1)%EXEMPLOS.length; qi.placeholder="Ex.: "+EXEMPLOS[exI]; } },3000);
 qi.addEventListener("keydown",e=>{
   if(sugs.hidden) return;
   const bs=[...sugs.querySelectorAll("button")];
@@ -787,17 +897,20 @@ qi.addEventListener("keydown",e=>{
   bs.forEach((b,i)=>b.setAttribute("aria-selected",i===sel?"true":"false"));
 });
 sugs.addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;pick(byId[b.dataset.id])});
-function pick(it){if(!it)return;sugs.hidden=true;qi.value=it.n;qi.blur();showItem(it,true)}
+function pick(it){if(!it)return;sugs.hidden=true;qi.value=it.n;qi.blur();lembrar(it);showItem(it,true)}
 $("#searchForm").addEventListener("submit",e=>{
   e.preventDefault(); const q=qi.value.trim(); if(!q||!ITEMS.length) return;
   if(/^\d{8,14}$/.test(q)){sugs.hidden=true;qi.blur();return lookupBarcode(q,null)}
   if(sel>=0&&cur[sel]) return pick(cur[sel]);
-  const r=search(q); sugs.hidden=true; qi.blur();
-  if(r.length) showItem(r[0],true); else showFallback(q);
+  const d=decidir(q); sugs.hidden=true; qi.blur();
+  if(d.tipo==="item"){lembrar(d.it);showItem(d.it,true)}
+  else if(d.tipo==="corrigido"){lembrar(d.it);showItem(d.it,true,`<div class="banner">Você digitou "${esc(q)}". Mostrando o resultado para <b>${esc(d.it.n)}</b>.</div>`)}
+  else if(d.tipo==="opcoes") showOpcoes(q,d);
+  else showFallback(q);
 });
 document.addEventListener("click",e=>{if(!e.target.closest(".search")) sugs.hidden=true});
-function chipsHtml(list,idAttr){
-  return `<div class="items" ${idAttr?`id="${idAttr}"`:""}>${list.map(i=>`<button type="button" data-id="${esc(i.id)}"><span aria-hidden="true">${esc(i.e)}</span>${esc(i.n)}</button>`).join("")}</div>`;
+function chipsHtml(list,idAttr,destaque){
+  return `<div class="items" ${idAttr?`id="${idAttr}"`:""}>${list.map((i,k)=>`<button type="button" data-id="${esc(i.id)}"${destaque&&k===0?` class="top"`:""}><span aria-hidden="true">${esc(i.e)}</span>${esc(i.n)}${destaque&&k===0&&list.length>1?`<small>mais provável</small>`:""}</button>`).join("")}</div>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("#result .items button[data-id], #result .part[data-id]");if(b)pick(byId[b.dataset.id])});
 
@@ -868,7 +981,8 @@ function renderQuiz(){
     box.innerHTML=`<div class="q-top"><span>Resultado</span><span>${qz.length}/${qz.length}</span></div><div class="q-bar"><i style="width:100%"></i></div>
     <h2 style="font-size:1.5rem">${qok} de ${qz.length} acertos</h2>
     <p style="margin:0">${qok===qz.length?"Gabaritou! Você é referência de descarte na sua escola ou no seu comércio.":qok>=5?"Muito bem! Revise os itens que errou na aba Consultar.":"Boa tentativa. Os itens que confundem mais são justamente os que parecem recicláveis e não são."}</p>
-    <div class="r-actions"><button class="btn primary" type="button" id="qAgain">Jogar de novo</button><a class="btn ghost" href="#consultar">Consultar resíduos</a></div>`;
+    <div class="r-actions"><button class="btn primary" type="button" id="qAgain">Jogar de novo</button><a class="btn ghost" href="#consultar">Consultar resíduos</a></div>
+    <div class="convite">${lp("conquistar")}<div style="min-width:0"><b>Curtiu o quiz?</b> Conte pra gente em 1 minutinho o que achou do LIMPA!. ${linkForm(icoStar+"Avaliar o LIMPA!","btn amber")}</div></div>`;
     $("#qAgain").addEventListener("click",()=>{qn=0;qok=0;renderQuiz()});return;
   }
   const q=qz[qn],it=byId[q.id]; answered=false;
@@ -929,10 +1043,10 @@ function bindPhotoLinks(){
   document.querySelectorAll(".photo-again").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();$("#cam").click()}));
   document.querySelectorAll(".photo-search").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("#q").focus(),300)}));
 }
-function photoMsg(url,title,body,chips,extra){
+function photoMsg(url,title,body,chips,extra,destaque){
   $("#result").innerHTML=`<div class="r-head"><div class="r-emoji" aria-hidden="true">${lp("pensando")}</div><div style="min-width:0"><h2>${esc(title)}</h2><span class="pill eco">Foto</span></div></div>
    <div class="r-body">${url?`<div class="ai"><img src="${url}" alt="Sua foto"><div style="min-width:0">${body}</div></div>`:`<div>${body}</div>`}
-   ${chips&&chips.length?chipsHtml(chips):""}
+   ${chips&&chips.length?chipsHtml(chips,"",destaque):""}
    ${extra||""}
    <div class="r-actions"><button class="btn primary" type="button" id="againBtn">Tirar outra foto</button><button class="btn ghost" type="button" id="scanBtn2">Ler código</button><button class="btn ghost" type="button" id="typeBtn">Digitar o nome</button></div>
    <div class="src">A foto é usada só para esta análise e não fica salva. Evite fotografar pessoas.</div></div>`;
@@ -1059,20 +1173,24 @@ async function reconhecerNoAparelho(url){
 function interpretarLocal(rank){
   const top=rank[0];
   if(top.id.startsWith("_")&&top.p>=0.35) return {id:"nenhum",objeto:"",confianca:"baixa",alternativas:[],pergunta:"Não vi um resíduo nesta foto. Fotografe só o objeto, de perto e com boa luz."};
+  // No aparelho o modelo é pequeno e confunde parecidos (ex.: lata x conserva). Para não orientar errado,
+  // a resposta SEMPRE pede confirmação: o mais provável em destaque e mais até 3 opções.
   const itens=rank.filter(r=>byId[r.id]);
-  const t=itens[0]; const conf=t.p>=0.6?"media":"baixa";
-  return {id:t.id,objeto:"Parece: "+byId[t.id].n,confianca:conf,estado:"",alternativas:itens.slice(1,3).map(r=>r.id),
-    pergunta:conf==="baixa"?"Fiquei em dúvida. É algum destes?":""};
+  const t=itens[0];
+  return {id:t.id,objeto:"Parece: "+byId[t.id].n,confianca:"baixa",estado:"",alternativas:itens.slice(1,4).map(r=>r.id),
+    pergunta:t.p>=0.6?"Confira antes de descartar: toque no item certo.":"Fiquei em dúvida. Toque no item certo:"};
 }
 function mostrarResultadoFoto(res,origem){
   const id=String(res.id||"nenhum"); const conf=["alta","media","baixa"].includes(res.confianca)?res.confianca:"baixa";
-  const alts=(Array.isArray(res.alternativas)?res.alternativas:[]).map(String).filter(x=>byId[x]&&x!==id).slice(0,2);
+  const alts=(Array.isArray(res.alternativas)?res.alternativas:[]).map(String).filter(x=>byId[x]&&x!==id).slice(0,3);
   const it=byId[id];
   if(it&&conf!=="baixa"){ showItem(it,true,photoBanner(lastUrl,res,conf,origem)); return; }
-  const chips=[it,...alts.map(x=>byId[x])].filter(Boolean).slice(0,3);
+  const chips=[it,...alts.map(x=>byId[x])].filter(Boolean).slice(0,4);
   const body=`<small>O que o Limpinho viu</small><b>${esc(res.objeto||"Não consegui identificar")}</b>
     <small>${esc(res.pergunta||"Tente uma foto mais próxima, com boa luz e um objeto por vez.")}</small>`;
-  photoMsg(lastUrl,chips.length?"É algum destes?":"Não reconheci com segurança",body,chips,chips.length?"":`<p style="margin:0">Sem certeza, o LIMPA! não chuta. Digite o nome ou pergunte à Central 156:</p>${fallbackHtml()}`);
+  photoMsg(lastUrl,chips.length?"É algum destes?":"Não reconheci com segurança",body,chips,chips.length
+    ?`<details class="nada"><summary>Não é nenhum destes?</summary><p>Digite o nome na busca, leia o código de barras ou consulte a Prefeitura:</p>${fallbackHtml()}${conviteBusca()}</details>`
+    :`<p style="margin:0">Sem certeza, o LIMPA! não chuta. Digite o nome ou pergunte à Central 156:</p>${fallbackHtml()}`,true);
 }
 const ERR_FOTO={limite:"Muitas análises seguidas. Espere um minuto e tente de novo.",tipo:"Formato de imagem não aceito. Use JPG, PNG ou WebP.",
   grande:"A foto ficou grande demais. Tente de novo.",tempo:"A análise demorou demais. Tente outra foto, mais de perto.",rede:"Sem conexão. Confira a internet."};
@@ -1389,7 +1507,39 @@ if(/FBAN|FBAV|Instagram|Line\/|; wv\)/i.test(navigator.userAgent)) $("#inApp").h
 /* ---------- Início: carrega a base (JSON) ---------- */
 async function carregarJSON(url){const r=await fetch(url,{cache:"no-cache"});if(!r.ok) throw new Error(url+" "+r.status);return r.json()}
 // Ganchos para os testes automáticos (testes/teste-navegador.html); não expõem dados.
-window.LIMPA_TESTE={extrairGTIN,inferirEmbalagem,mapPart,mlDe};
+window.LIMPA_TESTE={extrairGTIN,inferirEmbalagem,mapPart,mlDe,decidir:q=>{const d=decidir(q);return {tipo:d.tipo,ids:d.it?[d.it.id]:(d.lista||[]).map(i=>i.id)}}};
+
+/* ---------- Primeira visita: os 3 jeitos de consultar ---------- */
+function mostrarBoasVindas(){
+  $("#result").innerHTML=`<div class="r-head"><div class="r-emoji" aria-hidden="true">${lp("ola")}</div><div style="min-width:0"><h2>Primeira vez por aqui? Que bom!</h2><span class="pill sel">3 jeitos de consultar</span></div></div>
+   <div class="r-body"><div class="jeitos">
+     <button type="button" data-jeito="digitar"><span aria-hidden="true">⌨️</span><b>Digite o nome</b><small>Ex.: pilha, sofá, caixa de pizza. Pode errar a letra, eu entendo.</small></button>
+     <button type="button" data-jeito="foto"><span aria-hidden="true">📷</span><b>Tire uma foto</b><small>Um objeto por vez, de perto e com boa luz.</small></button>
+     <button type="button" data-jeito="codigo"><span aria-hidden="true">🔎</span><b>Leia o código da embalagem</b><small>Código de barras ou QR Code.</small></button></div>
+     <div class="r-actions"><button class="btn ghost" type="button" data-jeito="exemplo">Ver um exemplo de resposta</button></div>
+     <small style="color:var(--muted)">Na dúvida, o Limpinho não chuta: mostra opções ou indica a Central 156.</small></div>`;
+}
+$("#result").addEventListener("click",e=>{
+  const b=e.target.closest("[data-jeito]"); if(!b) return;
+  const j=b.dataset.jeito;
+  if(j==="digitar"){window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>qi.focus(),300)}
+  else if(j==="foto"){preCarregar();$("#cam").click()}
+  else if(j==="codigo") openScanner();
+  else if(j==="exemplo"&&byId.filtro) showItem(byId.filtro,true);
+});
+
+/* ---------- Pesquisa de satisfação (Google Forms, anônima) ---------- */
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScwWIxGJu6uInu8OM1FDYV7lKXrhuWka_4mY2fTXGCddCx3lg/viewform";
+const linkForm=(txt,cls)=>`<a ${cls?`class="${cls}" `:""}href="${FORM_URL}" target="_blank" rel="noopener" data-avaliar>${txt}</a>`;
+const icoStar=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>`;
+function renderAvalie(){
+  const ja=store.get("limpa_avaliou",false);
+  $("#avalie").innerHTML=ja
+   ?`${lp("conquistar")}<div style="min-width:0"><h2 id="avT">Obrigado pela avaliação! 💚</h2><p>Cada resposta ajuda o Limpinho a acertar mais. Lembrou de mais alguma coisa? ${linkForm("Responder de novo")}.</p></div>`
+   :`${lp("ola")}<div style="min-width:0"><h2 id="avT">Me ajuda a ficar mais esperto?</h2><p>Conte como foi usar o LIMPA!: são 5 perguntinhas, leva menos de 1 minuto e é anônimo.</p>${linkForm(icoStar+"Avaliar o LIMPA!","btn primary")}<small>Abre no Google Forms. Não pedimos nome nem e-mail.</small></div>`;
+}
+document.addEventListener("click",e=>{ if(e.target.closest("[data-avaliar]")){ store.set("limpa_avaliou",true); setTimeout(renderAvalie,800); } });
+renderAvalie();
 $("#ctx").addEventListener("click",e=>{
   const b=e.target.closest("button[data-acao]"); if(!b) return;
   const a=b.dataset.acao;
@@ -1399,7 +1549,7 @@ async function init(){
   pintarLimpinhos(); renderScore(); route();
   try{
     const [res,eco]=await Promise.all([carregarJSON("data/residuos.json"),carregarJSON("data/ecopontos.json")]);
-    ITEMS=res.itens||[]; ITEMS.forEach(it=>{it._k=norm(it.n+" "+(it.s||""))});
+    ITEMS=res.itens||[]; indexar();
     byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
     ECO=eco.ecopontos||[]; LIM=eco.limites||{};
     DATA_RES=fmtData(res.consultado_em); DATA_ECO=fmtData(eco.consultado_em);
@@ -1416,7 +1566,8 @@ async function init(){
   $("#quick").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b)pick(byId[b.dataset.id])});
   $("#catCount").textContent=`${ITEMS.length} resíduos na base`;
   renderLimites(); renderEco(); renderQuiz();
-  if(byId.filtro) showItem(byId.filtro,false);
+  if(!store.get("limpa_visitou",false)){ store.set("limpa_visitou",true); mostrarBoasVindas(); }
+  else if(byId.filtro) showItem(byId.filtro,false);
   checarIA();
   setInterval(()=>{ if(!$("#v-ecopontos").hidden) renderEco(); },60000);
 }

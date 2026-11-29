@@ -32,7 +32,7 @@
    "e": "🧴",
    "t": "sel",
    "bin": "plastico",
-   "s": "garrafa plastica refrigerante agua pet garrafinha",
+   "s": "garrafa plastica refrigerante agua pet garrafinha garrafa de refrigerante garrafa de agua garrafa de suco refri",
    "prep": [
     "Esvazie e, se ficou resto, dê uma enxaguada rápida.",
     "Amasse para ocupar menos espaço.",
@@ -49,7 +49,7 @@
    "e": "🥛",
    "t": "sel",
    "bin": "plastico",
-   "s": "pote plastico iogurte margarina requeijao sorvete embalagem plastica",
+   "s": "pote plastico iogurte margarina requeijao sorvete embalagem plastica pote de sorvete potinho",
    "prep": [
     "Tire o excesso com colher ou guardanapo. O guardanapo sujo vai no orgânico.",
     "Não precisa lavar com detergente, só tirar o grosso.",
@@ -115,7 +115,7 @@
    "e": "🍪",
    "t": "sel",
    "bin": "plastico",
-   "s": "salgadinho biscoito bolacha metalizada pacote chips embalagem brilhante",
+   "s": "salgadinho biscoito bolacha metalizada pacote chips embalagem brilhante pacote de biscoito embalagem de biscoito",
    "prep": [
     "Tire os farelos.",
     "Mantenha limpa e seca."
@@ -131,7 +131,7 @@
    "e": "🧃",
    "t": "sel",
    "bin": "papel",
-   "s": "longa vida tetra pak caixinha leite suco caixa de leite",
+   "s": "longa vida tetra pak tetrapak caixinha leite suco caixa de leite caixa de suco caixinha de suco embalagem cartonada",
    "prep": [
     "Esvazie e enxague rapidamente.",
     "Abra e achate a caixa."
@@ -147,7 +147,7 @@
    "e": "📦",
    "t": "sel",
    "bin": "papel",
-   "s": "papelao caixa de papelao caixa encomenda caixa sapato",
+   "s": "papelao caixa de papelao caixa encomenda caixa sapato caixa de cereal",
    "prep": [
     "Desmonte e achate as caixas.",
     "Mantenha seco: papelão molhado perde valor."
@@ -163,7 +163,7 @@
    "e": "📰",
    "t": "sel",
    "bin": "papel",
-   "s": "papel folha jornal revista caderno papel escritorio envelope",
+   "s": "papel folha jornal revista caderno papel escritorio envelope folha de papel papel a4 sulfite apostila",
    "prep": [
     "Mantenha seco e limpo.",
     "Não precisa tirar grampos."
@@ -226,7 +226,7 @@
    "e": "🥫",
    "t": "sel",
    "bin": "metal",
-   "s": "lata latinha aluminio refrigerante cerveja",
+   "s": "lata latinha aluminio refrigerante cerveja lata de refrigerante lata de cerveja refri",
    "prep": [
     "Esvazie.",
     "Amasse."
@@ -290,7 +290,7 @@
    "e": "🍾",
    "t": "sel",
    "bin": "vidro",
-   "s": "vidro garrafa de vidro pote de vidro conserva vidro vinho cerveja long neck",
+   "s": "vidro garrafa de vidro pote de vidro conserva vidro vinho cerveja long neck longneck garrafa de cerveja garrafa de vinho pote de geleia",
    "prep": [
     "Esvazie.",
     "Tampas de metal ou plástico também vão na seletiva.",
@@ -339,7 +339,7 @@
    "e": "🍌",
    "t": "org",
    "bin": "organico",
-   "s": "comida resto de comida casca fruta legume organico sobras",
+   "s": "comida resto de comida casca fruta legume organico sobras casca de ovo casca de banana resto de alimento",
    "prep": [
     "Escorra o líquido.",
     "Use saco bem fechado.",
@@ -526,7 +526,7 @@
    "e": "👕",
    "t": "rej",
    "bin": "rejeito",
-   "s": "roupa tecido pano camiseta calca sapato toalha",
+   "s": "roupa tecido pano camiseta calca sapato toalha tenis",
    "prep": [
     "Em bom estado: doe.",
     "Rasgados e sem uso: saco fechado no rejeito."
@@ -591,7 +591,7 @@
    "e": "💊",
    "t": "esp",
    "bin": "saude",
-   "s": "remedio medicamento vencido comprimido xarope pomada",
+   "s": "remedio medicamento vencido comprimido xarope pomada cartela de remedio antibiotico",
    "where": [
     "Leve a farmácias e drogarias com coletor de medicamentos (logística reversa, Decreto federal 10.388/2020).",
     "Os Ecopontos não recebem remédio vencido."
@@ -692,7 +692,7 @@
    "bin": null,
    "station": "#3C6E91",
    "ecoF": "ele",
-   "s": "celular smartphone carregador cabo fone eletronico tablet",
+   "s": "celular smartphone carregador cabo fone eletronico tablet lixo eletronico fone de ouvido",
    "where": [
     "Leve ao Posto de Entrega de Resíduos Eletrônicos (PERE) de um Ecoponto.",
     "Seis Ecopontos têm PERE, incluindo o do Centro."
@@ -717,7 +717,7 @@
    "bin": null,
    "station": "#3C6E91",
    "ecoF": "ele",
-   "s": "computador notebook monitor impressora teclado mouse eletronico tv televisao",
+   "s": "computador notebook monitor impressora teclado mouse eletronico tv televisao televisor",
    "where": [
     "Leve ao PERE de um Ecoponto.",
     "Grandes geradores (comércio e indústria): orientação pelo (51) 3289-6987."
@@ -742,7 +742,7 @@
    "bin": null,
    "ecoF": "all",
    "d156": true,
-   "s": "geladeira fogao maquina de lavar microondas eletrodomestico freezer",
+   "s": "geladeira fogao maquina de lavar microondas eletrodomestico freezer ar condicionado lava louca",
    "limit": "Os Ecopontos recebem eletrodomésticos gratuitamente.",
    "prep": [
     "Esvazie e limpe.",
@@ -820,7 +820,7 @@
    "bin": null,
    "ecoF": "all",
    "d156": true,
-   "s": "entulho tijolo azulejo ceramica concreto reboco obra reforma terra",
+   "s": "entulho tijolo azulejo ceramica concreto reboco obra reforma terra telha piso",
    "limit": "Entulho: até 0,5 m³ por pessoa, por dia.",
    "prep": [
     "Ensaque ou leve em caixas.",

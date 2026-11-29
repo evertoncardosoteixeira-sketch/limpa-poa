@@ -26,6 +26,9 @@ por texto ou foto. Orienta o uso dos serviços existentes do DMLU; não substitu
 - `public/index.html` (app), `public/data/*.json`, `api/identificar.mjs` (foto → Claude, Vercel Functions),
   `vercel.json`. Foto: código/QR na foto → Claude (se ANTHROPIC_API_KEY na Vercel) → MobileCLIP no aparelho
   (`public/data/clip-textos.json`, gerado por `testes/gerar-clip.html` a partir de `testes/clip-prompts.json`).
+  Busca: `ranquear()`/`decidir()` no index.html (palavra a palavra, plural, diminutivo, digitação, peso por raridade);
+  na dúvida devolve opções, nunca chuta. Sinônimos novos vão no campo `s` do residuos.json da skill + `sync-data.ps1`.
+  Pesquisa de satisfação: `FORM_URL` (Google Forms anônimo).
   Mascote Limpinho: função `limpinho(pose)` no index.html (poses: cabeca, ola, identificar, dicas, conquistar, pensando, foto, orientar). Código de barras: Open Food Facts → partes da embalagem → itens da base. Ver README.md.
 
 ## Comandos
