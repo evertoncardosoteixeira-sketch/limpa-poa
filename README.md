@@ -87,9 +87,17 @@ rode `.\sync-data.ps1` e publique de novo.
 ## Reconhecimento no aparelho: números do teste (PC, Chrome)
 Lata Heineken → Lata de alumínio · Biscoito maisena → Embalagem de biscoito · Milho Knorr → Lata de conserva ·
 Leite UHT → Longa vida · Leite em pó → Lata de aço · Mascote (não é resíduo) → "É algum destes?" (sem chutar).
-Cerca de 1 s por foto depois de carregado. O reconhecimento no aparelho **sempre pede confirmação**: mostra o item
-mais provável em destaque e até 3 opções, porque o modelo pequeno confunde itens parecidos (feedback dos testes do grupo).
-Com a chave do Claude ligada na Vercel, fotos claras abrem o card direto.
+Cerca de 1 s por foto depois de carregado. Limites calibrados em 34 fotos reais (`testes/calibrar.html`, fotos em
+`testes/calib/`, fora do git por licença):
+
+| Certeza do modelo | O app mostra | Acerto medido |
+|---|---|---|
+| ≥ 80% | card direto, "✓ Certeza alta" (alternativas escondidas em "Não é isso?") | 21 de 23 (91%) |
+| 45% a 80%, com folga sobre o 2º | card do mais provável, "Confira se é isso" e 2 alternativas | ~4 de 6 |
+| abaixo disso ou empate | "É algum destes?" com no máximo 3 opções | — |
+
+Para recalibrar: coloque fotos em `testes/calib/` (nome começando pelo id esperado, ex.: `sacola-1.jpg`), gere `lista.json`
+e abra http://localhost:3000/testes/calibrar.html.
 
 ## Pesquisa de satisfação
 O app convida para a pesquisa anônima do Google Forms (constante `FORM_URL` no `index.html`) no cartão
