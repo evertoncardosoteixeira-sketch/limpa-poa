@@ -134,6 +134,12 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 .ai b{font-family:var(--f-display);display:block;line-height:1.2}
 .ai small{color:var(--muted);display:block;font-size:.8rem}
 .ai .conf{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:4px;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.ai.alta{background:color-mix(in srgb,var(--ok) 10%,var(--chip));border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.ai.alta b{font-size:1.15rem}
+.ai .ou{margin-top:6px}
+.ai .ou .items{margin-top:4px}
+.ai .ou .items button{min-height:36px;padding:5px 9px;font-size:.84rem}
+.ai details.ou summary{cursor:pointer;font-size:.84rem;font-weight:700;color:var(--green)}
 .ai .conf.media{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
 .spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:sp 0.9s linear infinite;display:inline-block;vertical-align:middle}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -1031,13 +1037,16 @@ async function checarIA(){
     const j=r.ok?await r.json():null; iaAtiva=!!(j&&j.ativo);
   }catch(e){iaAtiva=false}
 }
-function photoBanner(url,r,conf,origem){
-  const cl=conf==="media"?"conf media":"conf";
-  const ct=conf==="media"?"Confira se é isso":"Reconhecido com confiança";
+function photoBanner(url,r,conf,origem,alts){
+  const media=conf==="media";
   const orig=origem==="local"?"Analisado no seu aparelho; a foto não foi enviada.":"Analisado pela IA do LIMPA!; a foto não foi salva.";
-  return `<div class="ai">${url?`<img src="${url}" alt="Sua foto">`:`<div class="ph" aria-hidden="true">📷</div>`}<div style="min-width:0"><small>O Limpinho viu na sua foto</small><b>${esc(r.objeto||"")}</b>
-   <span class="${cl}">${ct}</span>${r.estado?`<small>Estado: ${esc(r.estado)}</small>`:""}<small>${orig}</small>
-   <small><a href="#" class="photo-again">Tirar outra foto</a> · <a href="#" class="photo-search">Não é isso? Buscar pelo nome</a></small></div></div>`;
+  const outros=(alts||[]).length?(media
+     ?`<div class="ou"><small>Ou será:</small>${chipsHtml(alts)}</div>`
+     :`<details class="ou"><summary>Não é isso?</summary>${chipsHtml(alts)}</details>`):"";
+  return `<div class="ai ${media?"media":"alta"}">${url?`<img src="${url}" alt="Sua foto">`:`<div class="ph" aria-hidden="true">📷</div>`}<div style="min-width:0">
+   <small>${media?"O Limpinho acha que é":"O Limpinho reconheceu"}</small><b>${esc(r.objeto||"")}</b>
+   <span class="conf${media?" media":""}">${media?"Confira se é isso":"✓ Certeza alta"}</span>${r.estado?`<small>Estado: ${esc(r.estado)}</small>`:""}
+   ${outros}<small>${orig} <a href="#" class="photo-again">Tirar outra foto</a></small></div></div>`;
 }
 function bindPhotoLinks(){
   document.querySelectorAll(".photo-again").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();$("#cam").click()}));
@@ -1173,19 +1182,22 @@ async function reconhecerNoAparelho(url){
 function interpretarLocal(rank){
   const top=rank[0];
   if(top.id.startsWith("_")&&top.p>=0.35) return {id:"nenhum",objeto:"",confianca:"baixa",alternativas:[],pergunta:"Não vi um resíduo nesta foto. Fotografe só o objeto, de perto e com boa luz."};
-  // No aparelho o modelo é pequeno e confunde parecidos (ex.: lata x conserva). Para não orientar errado,
-  // a resposta SEMPRE pede confirmação: o mais provável em destaque e mais até 3 opções.
+  // Limites calibrados em 34 fotos reais (testes/calibrar.html, dez/2026):
+  //   p ≥ 0,80 → 21 de 23 certas (91%): abre o card direto ("alta").
+  //   0,45 ≤ p < 0,80 e folga sobre o 2º → abre o card do mais provável com "Confira" e 2 alternativas ("media").
+  //   abaixo disso, ou empate técnico → no máximo 3 opções ("baixa").
   const itens=rank.filter(r=>byId[r.id]);
-  const t=itens[0];
-  return {id:t.id,objeto:"Parece: "+byId[t.id].n,confianca:"baixa",estado:"",alternativas:itens.slice(1,4).map(r=>r.id),
-    pergunta:t.p>=0.6?"Confira antes de descartar: toque no item certo.":"Fiquei em dúvida. Toque no item certo:"};
+  const t=itens[0], s=itens[1]||{p:0};
+  const conf=t.p>=0.8?"alta":(t.p>=0.45&&t.p>=s.p*1.5)?"media":"baixa";
+  return {id:t.id,objeto:byId[t.id].n,confianca:conf,estado:"",alternativas:itens.slice(1,3).map(r=>r.id),
+    pergunta:conf==="baixa"?"Fiquei em dúvida entre estes. Toque no certo:":""};
 }
 function mostrarResultadoFoto(res,origem){
   const id=String(res.id||"nenhum"); const conf=["alta","media","baixa"].includes(res.confianca)?res.confianca:"baixa";
-  const alts=(Array.isArray(res.alternativas)?res.alternativas:[]).map(String).filter(x=>byId[x]&&x!==id).slice(0,3);
+  const alts=(Array.isArray(res.alternativas)?res.alternativas:[]).map(String).filter(x=>byId[x]&&x!==id).slice(0,2);
   const it=byId[id];
-  if(it&&conf!=="baixa"){ showItem(it,true,photoBanner(lastUrl,res,conf,origem)); return; }
-  const chips=[it,...alts.map(x=>byId[x])].filter(Boolean).slice(0,4);
+  if(it&&conf!=="baixa"){ showItem(it,true,photoBanner(lastUrl,res,conf,origem,alts.map(x=>byId[x]))); return; }
+  const chips=[it,...alts.map(x=>byId[x])].filter(Boolean).slice(0,3);
   const body=`<small>O que o Limpinho viu</small><b>${esc(res.objeto||"Não consegui identificar")}</b>
     <small>${esc(res.pergunta||"Tente uma foto mais próxima, com boa luz e um objeto por vez.")}</small>`;
   photoMsg(lastUrl,chips.length?"É algum destes?":"Não reconheci com segurança",body,chips,chips.length
@@ -1237,7 +1249,7 @@ $("#cam").addEventListener("change",async e=>{
 
   // 3) Reconhecimento no próprio aparelho
   const url=URL.createObjectURL(blob);
-  clipProg=(pct,total)=>status(`Primeira vez: o Limpinho está aprendendo a enxergar (${pct}% de ${Math.round(total/1048576)} MB). Depois fica guardado no aparelho.`);
+  clipProg=(pct,total)=>{ if(total>1048576) status(`Primeira vez: o Limpinho está aprendendo a enxergar (${pct}% de ${Math.round(total/1048576)} MB). Depois fica guardado no aparelho.`); };
   status(clipP?"Identificando o resíduo no seu aparelho":"Preparando o reconhecimento no aparelho…");
   try{
     const rank=await reconhecerNoAparelho(url);
@@ -1507,7 +1519,7 @@ if(/FBAN|FBAV|Instagram|Line\/|; wv\)/i.test(navigator.userAgent)) $("#inApp").h
 /* ---------- Início: carrega a base (JSON) ---------- */
 async function carregarJSON(url){const r=await fetch(url,{cache:"no-cache"});if(!r.ok) throw new Error(url+" "+r.status);return r.json()}
 // Ganchos para os testes automáticos (testes/teste-navegador.html); não expõem dados.
-window.LIMPA_TESTE={extrairGTIN,inferirEmbalagem,mapPart,mlDe,decidir:q=>{const d=decidir(q);return {tipo:d.tipo,ids:d.it?[d.it.id]:(d.lista||[]).map(i=>i.id)}}};
+window.LIMPA_TESTE={extrairGTIN,inferirEmbalagem,mapPart,mlDe,reconhecer:url=>reconhecerNoAparelho(url),interpretar:r=>interpretarLocal(r),mostrarFoto:(r,o)=>mostrarResultadoFoto(r,o),decidir:q=>{const d=decidir(q);return {tipo:d.tipo,ids:d.it?[d.it.id]:(d.lista||[]).map(i=>i.id)}}};
 
 /* ---------- Primeira visita: os 3 jeitos de consultar ---------- */
 function mostrarBoasVindas(){
