@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><body style="font:13px sans-serif"><h3>Calibração da foto no aparelho</h3><pre id="out"></pre>
+<iframe id="f" src="/index.html" style="width:412px;height:300px"></iframe>
+<script>
+// Mede o ranking do MobileCLIP em fotos reais (testes/calib/*.jpg + amostras.json) e manda ao log do servidor.
+const out=document.getElementById("out"),f=document.getElementById("f");
+const rep=t=>{out.textContent+=t+"\n";fetch("/__resultado/"+encodeURIComponent(t.slice(0,200))).catch(()=>{})};
+f.addEventListener("load",async()=>{
+  await new Promise(r=>setTimeout(r,1500));
+  const T=f.contentWindow.LIMPA_TESTE;
+  const lista=await fetch("/testes/calib/lista.json").then(r=>r.json());
+  const amostras=await fetch("/testes/amostras.json").then(r=>r.json()).catch(()=>[]);
+  for(const a of amostras) lista.push({img:a.img,esperado:a.esperado||a.id||"?",nome:a.nome});
+  for(const a of lista){
+    try{
+      const r=await T.reconhecer(a.img);
+      const top=r.slice(0,3).map(x=>x.id+":"+x.p.toFixed(2)).join(" ");
+      const it=T.interpretar(r);
+      rep("CAL "+(a.esperado||"?")+" | "+top+" | "+it.confianca+" "+it.id+" | "+(a.nome||a.img).slice(0,30));
+    }catch(e){rep("CAL ERRO "+a.img+" "+e.message)}
+  }
+  rep("CAL FIM");
+});
+</script>

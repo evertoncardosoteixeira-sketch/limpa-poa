@@ -21,6 +21,18 @@ f.addEventListener("load",async()=>{
   r=await busca("garrafinha de agua"); log(r==="Garrafa PET","busca 'garrafinha de agua' → "+r);
   r=await busca("xyzqwk"); log(/Não encontrei/.test(r)&&/156/.test(d.getElementById("result").textContent),"item inexistente → Fallback 156");
   log(/Fonte:/.test(d.getElementById("result").textContent),"card com fonte");
+  // Busca nova: plural, digitação, frases, e "não chutar" quando ambíguo
+  const TB=w.LIMPA_TESTE;
+  const buscas=[["papeis","item","papel"],["colchoes","item","colchao"],["pilia","corrigido","pilha"],["garafa","opcoes","pet"],
+    ["ar condicionado","item","eletro"],["onde descartar pilha","item","pilha"],["lata","opcoes","lata,conserva"],["caixa de pizza","opcoes","pizzalimpa,pizzasuja"],
+    ["latinhas","item","lata"],["lixo eletronico","opcoes","celular,computador"],["celula","opcoes","celular"],["remedios vencidos","item","remedio"],
+    ["caixinha de suco","item","longavida"],["copo de vidro","opcoes","vidroquebrado"],["garrafa","opcoes","pet,vidro"],["casca de banana","item","comida"],
+    ["lampadas","item","lampada"],["papel de bala","item","salgadinho"],["embalagem de chocolate","item","salgadinho"],["oleo de cozinha","item","oleo"],["isopor","item","isopor"],["xyzqwk","nada",""]];
+  for(const [q,tipo,ids] of buscas){const r=TB.decidir(q);const okIds=ids.split(",").filter(Boolean).every(x=>r.ids.includes(x));
+    log(r.tipo===tipo&&okIds,"decidir('"+q+"') → "+r.tipo+" "+r.ids.join(","))}
+  r=await busca("lata"); log(/É algum destes/.test(r)&&d.querySelectorAll("#result .items button").length>=2,"busca 'lata' → opções na tela");
+  r=await busca("pilia"); log(/Pilhas/.test(r)&&/Você digitou/.test(d.getElementById("result").textContent),"busca 'pilia' → "+r+" com aviso");
+  log(!!d.querySelector('#avalie a[data-avaliar][href*="docs.google.com/forms"]'),"cartão Avaliar o LIMPA! com link do Forms");
   for(const v of ["ecopontos","cores","quiz","consultar"]){w.location.hash=v;await sleep(200);log(!d.getElementById("v-"+v).hidden,"aba "+v)}
   log(d.querySelectorAll("#ecoAll .eco").length===9,"9 Ecopontos listados");
   log(d.querySelectorAll("#v-cores .color").length===10,"10 cores CONAMA");
@@ -44,15 +56,18 @@ f.addEventListener("load",async()=>{
   log(/Embalagem provável|desrotulada/.test(d.getElementById("result").textContent),"Coca-Cola 2L (sem material no cadastro) → "+[...d.querySelectorAll(".part small")].map(x=>x.textContent).join(" ; "));
   // Foto: reconhecimento no aparelho (simula a escolha de um arquivo)
   const fotos=await fetch("/testes/amostras.json").then(r=>r.json()).catch(()=>[]);
-  const amostras=[...fotos.filter(a=>/HEINEKEN|maizena|Knorr/i.test(a.nome)).map(a=>[a.img,a.nome]),["/testes/limpinho.jpeg","mascote (não é resíduo)"]];
-  for(const [url,nome] of amostras){
+  const esperado={HEINEKEN:/Lata de alumínio/,maizena:/salgadinho, biscoito ou bala/,Knorr:/conserva/};
+  const amostras=[...fotos.filter(a=>/HEINEKEN|maizena|Knorr/i.test(a.nome)).map(a=>[a.img,a.nome,esperado[Object.keys(esperado).find(k=>a.nome.includes(k))]]),
+    ["/testes/calib/sacola2-2.jpg","sacola plástica",/Sacola plástica/],["/testes/calib/pilha-1.jpg","pilha",/Pilhas/],["/testes/calib/salgadinho-92.jpg","embalagem de chocolate",/bala/],["/testes/limpinho.jpeg","mascote (não é resíduo)",/algum destes|Não reconheci/]];
+  for(const [url,nome,re] of amostras){
     const blob=await (await fetch(url)).blob();
     const dt=new w.DataTransfer(); dt.items.add(new w.File([blob],"foto.jpg",{type:blob.type||"image/jpeg"}));
     const cam=d.getElementById("cam"); cam.files=dt.files; cam.dispatchEvent(new w.Event("change"));
     const t0=performance.now();
     while(performance.now()-t0<90000){ await sleep(500); if(!/olhando/.test(h2())) break; }
     const chips=[...d.querySelectorAll("#result .items button")].map(b=>b.textContent.trim()).join(", ");
-    log(!/olhando/.test(h2()),"foto '"+nome+"' → "+h2()+(chips?" [opções: "+chips+"]":"")+" ("+Math.round((performance.now()-t0)/1000)+" s)");
+    const cert=(d.querySelector("#result .ai .conf")||{}).textContent||"";
+    log(!/olhando/.test(h2())&&(!re||re.test(h2())),"foto '"+nome+"' → "+h2()+" "+cert+(chips?" [opções: "+chips+"]":"")+" ("+Math.round((performance.now()-t0)/1000)+" s)");
   }
   log(errs.length===0,"erros JS: "+(errs.join(" | ")||"nenhum"));
   document.title="FIM";
